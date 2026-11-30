@@ -11,14 +11,14 @@ export default function DriftwoodPrivacyPage() {
     <div className="prose">
       <h1>Driftwood Privacy Policy</h1>
       <p>
-        <strong>Effective date:</strong> October 27, 2026
+        <strong>Effective date:</strong> November 27, 2026
       </p>
       <p>
-        Driftwood is an iPhone app that reads your saved articles aloud, made
-        by Tyler Cyert, an individual developer based in Bloomington, Indiana,
-        United States (&ldquo;we&rdquo;, &ldquo;us&rdquo;). This policy
-        explains what happens to your information when you use it. Our Terms
-        of Use (
+        Driftwood is an iPhone and iPad app that reads your saved articles, and
+        new posts from the sites you follow, aloud, made by Tyler Cyert, an
+        individual developer based in Bloomington, Indiana, United States
+        (&ldquo;we&rdquo;, &ldquo;us&rdquo;). This policy explains what happens
+        to your information when you use it. Our Terms of Use (
         <Link href="https://tyl.sh/driftwood/terms">
           https://tyl.sh/driftwood/terms
         </Link>
@@ -28,8 +28,11 @@ export default function DriftwoodPrivacyPage() {
       <h2>The short version</h2>
       <ul>
         <li>There&apos;s no account and no sign-in.</li>
-        <li>Your saves stay on your device.</li>
-        <li>There are no ads and no tracking.</li>
+        <li>Your saves and the sites you follow stay on your device.</li>
+        <li>
+          Driftwood has no ads or tracking tools. Websites the app loads handle
+          their own requests (see Reading a page).
+        </li>
         <li>
           To manage Driftwood Unlimited, the app uses RevenueCat. It receives
           a random ID, the device ID iOS gives Driftwood, and your Driftwood
@@ -41,9 +44,11 @@ export default function DriftwoodPrivacyPage() {
       <h2>What we collect</h2>
       <p>
         Only your Driftwood purchase history, through RevenueCat, under a
-        random ID and the device ID iOS gives Driftwood (see Purchases). The app has no server of ours to talk to.
-        It doesn&apos;t send us or anyone else your saves, what you listen to,
-        or anything else about you.
+        random ID and the device ID iOS gives Driftwood (see Purchases). The
+        app has no server of ours to talk to. We don&apos;t receive your saves,
+        the sites you follow or what you listen to. Requests for pages, feeds,
+        pictures and icons go directly from your device to the sites involved
+        (see Reading a page and Following sites).
       </p>
       <p>
         We don&apos;t collect your name, email address, contacts, location,
@@ -58,18 +63,27 @@ export default function DriftwoodPrivacyPage() {
       <h2>What stays on your device</h2>
       <p>
         Everything the app keeps is stored in the app on your device, in
-        storage it shares with its share extension:
+        storage it shares with its share extension and widgets:
       </p>
       <ul>
         <li>the links you save;</li>
         <li>the page text the app extracts from them;</li>
+        <li>PDF files you add and copies of pages shared from Safari;</li>
         <li>your folders;</li>
+        <li>the feeds you follow and their settings;</li>
+        <li>
+          the recent posts from those feeds, with their text (Latest shows a
+          post for 14 days; posts you haven&apos;t saved are removed after 30
+          days, when the app next checks, and it keeps their links and feed
+          identifiers a while longer so a feed that sends them again
+          doesn&apos;t bring them back);
+        </li>
         <li>your listening progress;</li>
         <li>your play-day counts;</li>
         <li>your settings, such as the reminder time.</li>
       </ul>
       <p>
-        We don&apos;t have a copy and can&apos;t see any of it. Version 1.0
+        We don&apos;t have a copy and can&apos;t see any of it. Version 2.0
         doesn&apos;t sync between devices.
       </p>
       <p>
@@ -83,7 +97,59 @@ export default function DriftwoodPrivacyPage() {
         To read an article you saved, the app downloads that page from its own
         website, as a browser would. That website sees a normal web request
         from your device, including your IP address, and handles it under its
-        own privacy policy. The app contacts no other server for content.
+        own privacy policy. If the page needs to load in a web view to extract
+        its text, it can also load scripts and other resources from third
+        parties and use cookies, as a browser would. Those sites can receive
+        web requests, including your IP address, under their own privacy
+        policies.
+      </p>
+
+      <h2>Following sites</h2>
+      <p>
+        When you follow a site, the app checks its feed (RSS, Atom or JSON
+        Feed) directly from your device. It does this when you open the app, at
+        most about every 15 minutes, and in the background when iOS gives it
+        time (iOS decides when, and turning off Background App Refresh in iOS
+        Settings stops it). There is no server of ours in between, so we never
+        learn which sites you follow or what they publish.
+      </p>
+      <p>
+        Each site sees a normal web request from your device, including your IP
+        address, as if you were reading a page. The feed request identifies the
+        app as &ldquo;Driftwood&rdquo; and its version; the app adds no user or
+        device ID and sends no cookies with that request. If you use a private
+        feed link, the site also receives any identifying token in that link.
+        To be gentle on sites, the app asks only for what has changed since its
+        last check. The site handles the request under its own privacy policy.
+        Following a site&apos;s feed can also mean fetching the post pages,
+        pictures and site icon from that site, or from an image host it uses,
+        the same way.
+      </p>
+      <p>
+        The Feed directory, the suggested sites you can choose from, is part of
+        the app, and searching it matches your words on your device. Showing
+        suggested sites can still fetch their icons, so those sites see a web
+        request, including your IP address, even before you follow them.
+        Opening Add Feed or Choose sites can also check pages you saved to find
+        the feeds they advertise. Previewing or following a site checks its
+        feed directly from your device. Importing an OPML file reads it on your
+        device and then checks each feed it lists. Exporting makes a file on
+        your device, which you share only if you choose to; it includes private
+        feed links if you followed any. The sites you follow and their posts
+        are never sent to us or to RevenueCat.
+      </p>
+
+      <h2>Siri, Shortcuts and widgets</h2>
+      <p>
+        Siri, Shortcuts, the Action button, widgets and controls ask the app to
+        do something on your device, such as play today&apos;s picks or the
+        latest posts, or follow a link. For widgets, the app keeps a small list
+        of the titles and site names of today&apos;s picks and the newest
+        posts, and the names of the feeds you follow, in the storage it shares
+        with its widgets, so they can draw covers and play buttons without
+        opening the app. It holds no article text, and nothing in it leaves
+        your device. What you say to Siri is handled by Apple under its own
+        privacy policy.
       </p>
 
       <h2>Speech</h2>
@@ -106,7 +172,7 @@ export default function DriftwoodPrivacyPage() {
 
       <h2>iCloud</h2>
       <p>
-        Version 1.0 doesn&apos;t use iCloud. If a later version adds iCloud
+        Version 2.0 doesn&apos;t use iCloud. If a later version adds iCloud
         sync, your data would go to your own iCloud account under Apple&apos;s
         terms, and we&apos;ll update this policy before that ships.
       </p>
@@ -119,10 +185,10 @@ export default function DriftwoodPrivacyPage() {
       <p>
         To manage Unlimited, the app uses RevenueCat, Inc. (
         <Link href="https://www.revenuecat.com">https://www.revenuecat.com</Link>
-        ), a service that checks App Store purchases for us. Each time you
-        open the app, it asks RevenueCat whether you have Unlimited, and it
-        asks again before playing and when it shows you the prices. Each time,
-        it sends RevenueCat:
+        ), a service that checks App Store purchases for us. The app uses it to
+        check whether you have Unlimited and to show prices, sometimes using
+        information already stored on your device. To provide this service,
+        RevenueCat receives:
       </p>
       <ul>
         <li>
@@ -168,17 +234,24 @@ export default function DriftwoodPrivacyPage() {
       <h2>Your choices</h2>
       <ul>
         <li>
-          <strong>Turn off reminders</strong> in the app&apos;s Settings or in
-          iOS Settings.
+          <strong>Unfollow a site</strong> in the app, which stops its checks
+          and lets its unsaved posts go.
+        </li>
+        <li>
+          <strong>Turn off reminders</strong>{" "}
+          in the app&apos;s Settings or in iOS Settings.
         </li>
         <li>
           <strong>Delete your data.</strong> Delete the app. That removes your
-          saves, the extracted text, your folders, progress and settings from
-          your device. Copies in your own device backups stay until you delete
-          or replace those backups.
+          saves, the extracted text, your folders, the sites you follow and
+          their posts, progress and settings from your device. Export your
+          feeds as an OPML file first if you want to keep the list. Copies in
+          your own device backups stay until you delete or replace those
+          backups.
         </li>
         <li>
-          <strong>Ask us.</strong> Email us at any time. Our only records are
+          <strong>Ask us.</strong>{" "}
+          Email us at any time. Our only records are
           your purchase records at RevenueCat, under a random ID. To see or
           delete yours, send us the Order ID from Apple&apos;s receipt email.
         </li>
@@ -186,23 +259,24 @@ export default function DriftwoodPrivacyPage() {
 
       <h2>Your rights in the EU, UK and California</h2>
       <p>
-        <strong>EU and UK.</strong> Apart from purchase records, the app
+        <strong>EU and UK.</strong>{" "}
+        Apart from purchase records, the app
         processes your data only on your device, and we receive none of it. We
         process purchase records to give you the Unlimited you bought (to
         perform our contract with you) and to keep records of sales (our
         legitimate interest in running the app). RevenueCat processes them for
-        us. You have the right to access, correct or delete
-        your data, to restrict or object to how it&apos;s used, to data
-        portability, and to complain to your local data protection authority.
+        us. You have the right to access, correct or delete your data, to
+        restrict or object to how it&apos;s used, to data portability, and to
+        complain to your local data protection authority.
       </p>
       <p>
-        <strong>California.</strong> We don&apos;t sell or share your personal
+        <strong>California.</strong>{" "}
+        We don&apos;t sell or share your personal
         information, as California law uses those words, and we don&apos;t use
         it for targeted advertising. You can ask to know what we hold about
         you (only purchase records under a random ID and device ID, as of this
-        version), to
-        correct it or to delete it, and
-        we won&apos;t treat you differently for asking.
+        version), to correct it or to delete it, and we won&apos;t treat you
+        differently for asking.
       </p>
 
       <h2>Children</h2>
@@ -220,11 +294,9 @@ export default function DriftwoodPrivacyPage() {
       </p>
 
       <h2>Contact</h2>
+      <p>Tyler Cyert</p>
+      <p>Bloomington, Indiana, United States</p>
       <p>
-        Tyler Cyert
-        <br />
-        Bloomington, Indiana, United States
-        <br />
         Email: <Link href="mailto:sudo@tyl.sh">sudo@tyl.sh</Link>
       </p>
     </div>
